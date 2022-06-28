@@ -1,12 +1,15 @@
 Name:           libtimezonemap
 Version:        0.4.5.1
-Release:        3%{?dist}
+Release:        3%{?dist}.1
 Summary:        Time zone map widget for Gtk+
 
 Group:          System Environment/Libraries
 License:        GPLv3
 URL:            https://launchpad.net/timezonemap
 Source0:        https://github.com/dashea/timezonemap/archive/%{version}.tar.gz
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2100452
+Patch0:         0001-Remove-regions-from-the-map-2100452.patch
 
 BuildRequires:  glib2-devel >= 2.26
 BuildRequires:  gtk3-devel >= 3.1.4
@@ -34,7 +37,7 @@ libtimezonemap is a time zone map widget for Gtk+. This package contains header
 files used for building applications that use %{name}.
 
 %prep
-%autosetup -n timezonemap-%{version}
+%autosetup -n timezonemap-%{version} -p1
 
 %build
 ./autogen.sh
@@ -64,6 +67,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_datadir}/glade/catalogs/TimezoneMap.xml
 
 %changelog
+* Thu Jun 23 2022 Jiri Konecny <jkonecny@redhat.com> - 0.4.5.1-3.1
+- Remove regions from the map
+  Resolves: rhbz#2100452
+
 * Fri Feb 09 2018 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 0.4.5.1-3
 - Escape macros in %%changelog
 
