@@ -1,6 +1,6 @@
 Name:           libtimezonemap
 Version:        0.4.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Time zone map widget for Gtk+
 
 Group:          System Environment/Libraries
@@ -11,12 +11,16 @@ Source0:        http://archive.ubuntu.com/ubuntu/pool/main/libt/libtimezonemap/%
 # From lp:~dshea/timezonemap/glade-catalog
 Patch1:         0001-Added-a-glade-catalog-file.patch
 
+# https://bugzilla.redhat.com/show_bug.cgi?id=2098126
+Patch2:         0002-Remove-regions-from-the-map-2098126.patch
+
 BuildRequires:  glib2-devel >= 2.26
 BuildRequires:  gtk3-devel >= 3.1.4
 BuildRequires:  json-glib-devel
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  gnome-common
 BuildRequires:  libsoup-devel >= 2.42.0
+BuildRequires:  git
 
 %description
 libtimezonemap is a time zone map widget for Gtk+. The widget displays a world
@@ -36,8 +40,8 @@ libtimezonemap is a time zone map widget for Gtk+. This package contains header
 files used for building applications that use %{name}.
 
 %prep
-%setup -q
-%patch1 -p1
+%autosetup -n %{name}-%{version} -p1 -Sgit
+
 
 %build
 ./autogen.sh
@@ -67,6 +71,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_datadir}/glade/catalogs/TimezoneMap.xml
 
 %changelog
+* Tue Jun 21 2022 Jiri Konecny <jkonecny@redhat.com> - 0.4.4-2
+- Remove regions from the map
+  Resolves: rhbz#2098126
+
 * Fri May  8 2015 David Shea <dshea@redhat.com> - 0.4.4-1
 - Fixes for LP#1440157:
   Port to libsoup directly for geoname results
