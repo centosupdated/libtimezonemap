@@ -1,9 +1,9 @@
-From 5a3060281d29e4d97f6f3fec3c969e71520d9ba5 Mon Sep 17 00:00:00 2001
+From c2b366b910a3815eea14679707c8bd7c7e3515d8 Mon Sep 17 00:00:00 2001
 From: Jiri Konecny <jkonecny@redhat.com>
 Date: Mon, 20 Jun 2022 15:14:56 +0200
-Subject: [PATCH] Remove regions from the map (#2100452)
+Subject: [PATCH] Remove regions from the map (#2097833)
 
-Resolves: rhbz#2100452
+Resolves: rhbz#2097833
 ---
  src/cc-timezone-map.c                    |   74 -
  src/data/time_zones_countryInfo-orig.svg | 4122 +++++++++++++++++++++-
